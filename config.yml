@@ -1,0 +1,234 @@
+# =====================================================
+# CONFIGURAÇÃO DO PAINEL ADMIN DA MADAME VI
+# =====================================================
+# Documentação: https://decapcms.org/docs/
+
+backend:
+  name: git-gateway
+  branch: main  # se seu branch principal for "master", troque aqui
+
+# Pasta onde as imagens enviadas serão salvas
+media_folder: "uploads"
+public_folder: "/uploads"
+
+# Permite previews antes de publicar
+publish_mode: simple
+
+# Logo customizado do painel (opcional)
+logo_url: /borboleta_transparente_1.png
+
+# Idioma do painel
+locale: 'pt'
+
+# =====================================================
+# COLEÇÕES DE CONTEÚDO
+# =====================================================
+collections:
+  - name: "catalogo"
+    label: "Catálogo de Produtos"
+    description: "Gerencie todas as peças da loja Madame Vi"
+    files:
+      - file: "produtos.json"
+        label: "Produtos"
+        name: "produtos"
+        format: "json"
+        fields:
+
+          # =====================================
+          # SEÇÃO COLEÇÃO
+          # =====================================
+          - label: "Coleção (cards principais)"
+            name: "colecao"
+            widget: "list"
+            label_singular: "Produto"
+            summary: "{{fields.nome}} — R$ {{fields.preco}}"
+            fields:
+              - label: "Ativo (visível na loja)"
+                name: "ativo"
+                widget: "boolean"
+                default: true
+
+              - label: "Nome do produto"
+                name: "nome"
+                widget: "string"
+                hint: "Ex: Vestido Aurélia"
+
+              - label: "ID único (slug)"
+                name: "id"
+                widget: "string"
+                hint: "Apenas letras minúsculas, números e hífen. Ex: vestido-aurelia"
+                pattern: ['^[a-z0-9-]+$', "Use apenas letras minúsculas, números e hífen"]
+
+              - label: "Categoria visível"
+                name: "categoria"
+                widget: "string"
+                required: false
+                hint: "Aparece acima do nome. Ex: Vestido Longo"
+
+              - label: "Descrição"
+                name: "descricao"
+                widget: "text"
+                required: false
+                hint: "Frase curta sobre a peça"
+
+              - label: "Preço (R$)"
+                name: "preco"
+                widget: "number"
+                value_type: "float"
+                step: 0.01
+                min: 0
+
+              - label: "Imagem do produto"
+                name: "imagem"
+                widget: "image"
+                required: false
+                hint: "Recomendado 800x1200px, JPG ou WebP"
+
+              - label: "Tamanhos disponíveis"
+                name: "tamanhos"
+                widget: "list"
+                default: ["PP", "P", "M", "G", "GG"]
+                hint: "Adicione/remova tamanhos. Esses aparecem como opção no carrinho."
+
+              - label: "Categorias Snipcart"
+                name: "categorias_snipcart"
+                widget: "string"
+                required: false
+                hint: "Categorias separadas por vírgula. Ex: Vestidos,Longo"
+
+              - label: "Badge/Etiqueta"
+                name: "badge"
+                widget: "string"
+                required: false
+                hint: "Ex: Novo, Best, Limited (deixe vazio para nenhum)"
+
+              - label: "Cor do badge"
+                name: "badge_tipo"
+                widget: "select"
+                required: false
+                default: ""
+                options:
+                  - { label: "Padrão (escuro)", value: "" }
+                  - { label: "Dourado", value: "gold" }
+
+              - label: "Template visual (se não tem foto)"
+                name: "svg_template"
+                widget: "select"
+                required: false
+                default: "dress-long"
+                options:
+                  - { label: "Vestido Longo", value: "dress-long" }
+                  - { label: "Vestido Curto", value: "dress-short" }
+                  - { label: "Blazer + Calça", value: "blazer-set" }
+                  - { label: "Conjunto Saia", value: "skirt-set" }
+                  - { label: "Macacão", value: "jumpsuit" }
+                  - { label: "Trench Coat", value: "trench" }
+
+              - label: "Cor da ilustração"
+                name: "svg_color"
+                widget: "select"
+                required: false
+                default: "grad-nude"
+                options:
+                  - { label: "Nude", value: "grad-nude" }
+                  - { label: "Rosé", value: "grad-rose" }
+                  - { label: "Preto", value: "grad-black" }
+                  - { label: "Off-white", value: "grad-cream" }
+                  - { label: "Bordeaux", value: "grad-wine" }
+
+          # =====================================
+          # SEÇÃO NOVIDADES (CARROSSEL)
+          # =====================================
+          - label: "Novidades (carrossel)"
+            name: "novidades"
+            widget: "list"
+            label_singular: "Novidade"
+            summary: "{{fields.nome}} — R$ {{fields.preco}}"
+            fields:
+              - label: "Ativo (visível no carrossel)"
+                name: "ativo"
+                widget: "boolean"
+                default: true
+
+              - label: "Nome do produto"
+                name: "nome"
+                widget: "string"
+
+              - label: "ID único (slug)"
+                name: "id"
+                widget: "string"
+                pattern: ['^[a-z0-9-]+$', "Use apenas letras minúsculas, números e hífen"]
+
+              - label: "Preço (R$)"
+                name: "preco"
+                widget: "number"
+                value_type: "float"
+                step: 0.01
+                min: 0
+
+              - label: "Imagem"
+                name: "imagem"
+                widget: "image"
+                required: false
+
+              - label: "Tamanhos"
+                name: "tamanhos"
+                widget: "list"
+                default: ["PP", "P", "M", "G", "GG"]
+
+              - label: "Categorias Snipcart"
+                name: "categorias_snipcart"
+                widget: "string"
+                required: false
+
+              - label: "Badge"
+                name: "badge"
+                widget: "string"
+                required: false
+
+              - label: "Cor do badge"
+                name: "badge_tipo"
+                widget: "select"
+                required: false
+                default: ""
+                options:
+                  - { label: "Padrão", value: "" }
+                  - { label: "Dourado", value: "gold" }
+
+              - label: "Template visual"
+                name: "svg_template"
+                widget: "select"
+                required: false
+                default: "dress-long"
+                options:
+                  - { label: "Vestido Longo", value: "dress-long" }
+                  - { label: "Vestido Curto", value: "dress-short" }
+                  - { label: "Blazer + Calça", value: "blazer-set" }
+                  - { label: "Conjunto Saia", value: "skirt-set" }
+                  - { label: "Macacão", value: "jumpsuit" }
+                  - { label: "Trench Coat", value: "trench" }
+
+              - label: "Cor"
+                name: "svg_color"
+                widget: "select"
+                required: false
+                default: "grad-nude"
+                options:
+                  - { label: "Nude", value: "grad-nude" }
+                  - { label: "Rosé", value: "grad-rose" }
+                  - { label: "Preto", value: "grad-black" }
+                  - { label: "Off-white", value: "grad-cream" }
+                  - { label: "Bordeaux", value: "grad-wine" }
+
+              - label: "Cor secundária (para conjuntos)"
+                name: "svg_color2"
+                widget: "select"
+                required: false
+                default: ""
+                options:
+                  - { label: "Nenhuma", value: "" }
+                  - { label: "Nude", value: "grad-nude" }
+                  - { label: "Rosé", value: "grad-rose" }
+                  - { label: "Preto", value: "grad-black" }
+                  - { label: "Off-white", value: "grad-cream" }
+                  - { label: "Bordeaux", value: "grad-wine" }
